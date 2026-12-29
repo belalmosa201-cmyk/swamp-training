@@ -157,7 +157,7 @@
 
     const wa = [92, 91.4, 90.8, 90.6, 90.1, 89.4, 89.0, 88.6, 88.2];
     wa.forEach((w, i) => {
-      const d = daysAgoISO((wa.length - 1 - i) * 7);
+      const d = daysAgoISO((wa.length - i) * 7);
       a.checkins.push({ date: d, weight: w, waist: 96 - i, energy: 3 + (i % 2), adherence: 60 + i * 4, note: i === 3 ? "الأسبوع ده كان صعب في الشغل بس كملت." : "" });
     });
     a.notes.push({ date: daysAgoISO(3), text: "زيد 2.5 كجم على السكوات الأسبوع الجاي. البروتين ناقص يومين — ركّز على وجبة الصبح." });
@@ -165,7 +165,7 @@
 
     const wb = [71, 70.6, 70.8, 70.2, 70.0, 69.7];
     wb.forEach((w, i) => {
-      const d = daysAgoISO((wb.length - 1 - i) * 7);
+      const d = daysAgoISO((wb.length - i) * 7);
       b.checkins.push({ date: d, weight: w, waist: 78 - i * 0.6, energy: 4, adherence: 70 + i * 4, note: "" });
     });
     b.notes.push({ date: daysAgoISO(2), text: "مقاس الوسط نزل 3 سم — كمّلي بنفس الشكل. المية 2.5 لتر يومياً." });

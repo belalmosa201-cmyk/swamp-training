@@ -127,6 +127,43 @@
     return l;
   }
 
+  // ---------- مساعدات الملاحظات ----------
+  function waShare(v) {
+    var num = (window.SWAMP && window.SWAMP.whatsapp) || "";
+    var msg = "السلام عليكم 👋\nفيديو تمرين: " + v.exercise + "\n" + v.url;
+    return "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+  }
+  function noteCard(title, area, placeholder) {
+    return '<div class="p-card note-card">' +
+      '<div class="p-card-h"><h3>' + title + '</h3><span class="pill">للمدرب فقط</span></div>' +
+      '<form class="note-form" data-area="' + area + '">' +
+        '<textarea class="f-input" name="text" rows="2" placeholder="' + placeholder + '"></textarea>' +
+        '<button class="btn btn-ghost btn-sm" type="submit">إرسال للمدرب</button>' +
+      '</form>' +
+      '<p class="p-hint">الملاحظة بتوصل للمدرب ومش بتظهر تاني هنا.</p>' +
+    '</div>';
+  }
+  function exNoteCard() {
+    var items = (S.currentDayPlan(me) || {}).items || [];
+    if (!items.length) return "";
+    return '<div class="p-card note-card">' +
+      '<div class="p-card-h"><h3>ملاحظة على تمرين</h3><span class="pill">للمدرب فقط</span></div>' +
+      '<form class="note-form" data-area="exercise">' +
+        '<select class="f-input" name="ex">' + items.map(function (i) { return '<option>' + esc(i.name) + '</option>'; }).join("") + '</select>' +
+        '<textarea class="f-input" name="text" rows="2" placeholder="مثلاً: حسيت بوجع في الركبة"></textarea>' +
+        '<button class="btn btn-ghost btn-sm" type="submit">إرسال للمدرب</button>' +
+      '</form>' +
+    '</div>';
+  }
+  function coachNotes(cat, all) {
+    var arr = (me.notes || []).filter(function (n) { return all ? true : (n.cat || "general") === cat; });
+    arr = arr.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+    if (!arr.length) return '<p class="p-hint">مفيش ملاحظات لسه.</p>';
+    return arr.map(function (n) {
+      return '<div class="note"><span class="note-date">' + n.date + '</span><p>' + esc(n.text) + '</p></div>';
+    }).join("");
+  }
+
   // ---------- ١) النهارده ----------
   function renderToday() {
     const d = S.todayISO();
@@ -139,7 +176,7 @@
     const hour = new Date().getHours();
     const greet = hour < 12 ? "صباح الخير" : hour < 18 ? "نهارك سعيد" : "مساء الخير";
     const vids = (me.videos || []).slice(-3).reverse();
-    const notes = (me.notes || []).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 1);
+    const notes = (me.notes || []).filter((n) => (n.cat || "general") === "train").slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 1);
 
     const exRows = items.length
       ? items.map((it) => {
@@ -194,7 +231,7 @@
             (notes.length ? '<div class="note"><span class="note-date">' + notes[0].date + "</span><p>" + esc(notes[0].text) + "</p></div>" : '<p class="p-hint">مفيش ملاحظات لسه.</p>') +
           "</div>" +
         "</aside>" +
-      "</div>";
+      "</div>" + exNoteCard();
   }
 
   // ---------- ٢) الخطة ----------
@@ -269,39 +306,41 @@
         '<div class="p-card-h"><h3>خطة الوجبات</h3><span class="pill">' + totalK + " كالوري · " + totalP + " جم بروتين</span></div>" +
         '<div class="meal-grid">' + mealCards + "</div>" +
         '<p class="p-hint">البدائل مفتوحة: بدّل أي وجبة بأي حاجة بنفس السعرات والبروتين.</p>' +
-      "</div>";
+      "</div>" +
+      '<div class="p-card notes-card">' +
+        '<div class="p-card-h"><h3>ملاحظات المدرب — التغذية</h3></div>' + coachNotes("nutrition") +
+      "</div>" +
+      noteCard("ملاحظة على التغذية", "nutrition", "مثلاً: مش قادر آكل كل ده");
   }
 
   // ---------- ٤) التقدم ----------
+  var chartMetric = "weight";
   function renderProgress() {
     const c = me;
-    const pts = (c.checkins || []).map((k) => ({ date: k.date, value: k.weight }));
+    const today = S.todayISO();
     const last = c.checkins[c.checkins.length - 1] || null;
     const d = S.deltaWeight(c);
     const dTxt = d > 0 ? "+" + one(d) : one(d);
-    const notes = (c.notes || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+
+    const pts = (c.checkins || [])
+      .filter((k) => (chartMetric === "weight" ? k.weight > 0 : k.waist > 0))
+      .map((k) => ({ date: k.date, value: chartMetric === "weight" ? k.weight : k.waist }));
+
+    let locked = false;
+    let nextIn = 0;
+    if (last) {
+      const diff = Math.floor((new Date(today) - new Date(last.date)) / 86400000);
+      if (diff < 7) { locked = true; nextIn = 7 - diff; }
+    }
 
     const history = (c.checkins || []).slice(-6).reverse().map((k) =>
       "<tr><td>" + k.date + "</td><td>" + one(k.weight) + "</td><td>" + (k.waist ? one(k.waist) : "—") + "</td><td>" + (k.adherence || "—") + "</td></tr>"
     ).join("");
 
-    $("#tab-progress").innerHTML =
-      '<div class="p-head"><h2>تقدمك</h2><p>كل قياس بتسجله هنا بيبني الرسمة دي.</p></div>' +
-      '<div class="tiles">' +
-        '<div class="tile"><span>الوزن الحالي</span><b>' + one(c.weight) + " <small>كجم</small></b></div>" +
-        '<div class="tile"><span>الفرق من البداية</span><b class="' + (d < 0 ? "down" : d > 0 ? "up" : "") + '">' + dTxt + " <small>كجم</small></b></div>" +
-        '<div class="tile"><span>الالتزام</span><b>' + S.compliance(c) + " <small>%</small></b></div>" +
-        '<div class="tile"><span>أيام متتالية</span><b>' + S.streak(c) + "</b></div>" +
-      "</div>" +
-
-      '<div class="p-card chart-card">' +
-        '<div class="p-card-h"><h3>منحنى الوزن</h3><span class="pill">' + pts.length + " قياس</span></div>" +
-        S.chartSVG(pts) +
-      "</div>" +
-
-      '<div class="p-grid">' +
-        '<form class="p-card p-form ci" id="ci-form">' +
-          '<div class="p-card-h"><h3>سجّل قياس النهارده</h3></div>' +
+    const formHtml = locked
+      ? '<div class="p-card p-form ci"><div class="p-card-h"><h3>سجّل قياسك</h3></div><p class="p-hint">✅ سجّلت قياسك الأسبوع ده. القياس الجاي بعد ' + nextIn + ' يوم — بنقيس مرة كل أسبوع عشان النتيجة تبان.</p></div>'
+      : '<form class="p-card p-form ci" id="ci-form">' +
+          '<div class="p-card-h"><h3>سجّل قياس الأسبوع</h3></div>' +
           '<div class="ci-grid">' +
             '<label class="fld"><span>الوزن (كجم)</span><input class="f-input" name="weight" type="number" step="0.1" value="' + one(c.weight) + '" required /></label>' +
             '<label class="fld"><span>الوسط (سم)</span><input class="f-input" name="waist" type="number" step="0.5" value="' + (last && last.waist ? one(last.waist) : "") + '" /></label>' +
@@ -314,8 +353,29 @@
           "</div>" +
           '<label class="fld"><span>ملاحظة (اختياري)</span><input class="f-input" name="note" placeholder="مثلاً: نومي كان قليل الأسبوع ده" /></label>' +
           '<button class="btn btn-primary btn-block" type="submit">حفظ القياس</button>' +
-        "</form>" +
+        "</form>";
 
+    $("#tab-progress").innerHTML =
+      '<div class="p-head"><h2>تقدمك</h2><p>القياس الأسبوعي — عشان النتيجة تبان بوضوح.</p></div>' +
+      '<div class="tiles">' +
+        '<div class="tile"><span>الوزن الحالي</span><b>' + one(c.weight) + " <small>كجم</small></b></div>" +
+        '<div class="tile"><span>الفرق من البداية</span><b class="' + (d < 0 ? "down" : d > 0 ? "up" : "") + '">' + dTxt + " <small>كجم</small></b></div>" +
+        '<div class="tile"><span>الالتزام</span><b>' + S.compliance(c) + " <small>%</small></b></div>" +
+        '<div class="tile"><span>أيام متتالية</span><b>' + S.streak(c) + "</b></div>" +
+      "</div>" +
+
+      '<div class="p-card chart-card">' +
+        '<div class="p-card-h"><h3>منحنى التقدم</h3>' +
+          '<div class="chart-tabs">' +
+            '<button type="button" class="' + (chartMetric === "weight" ? "on" : "") + '" data-act="metric" data-m="weight">الوزن</button>' +
+            '<button type="button" class="' + (chartMetric === "waist" ? "on" : "") + '" data-act="metric" data-m="waist">الوسط</button>' +
+          "</div>" +
+        "</div>" +
+        S.chartSVG(pts) +
+      "</div>" +
+
+      '<div class="p-grid">' +
+        formHtml +
         '<div class="p-side">' +
           '<div class="p-card">' +
             '<div class="p-card-h"><h3>آخر القياسات</h3></div>' +
@@ -325,12 +385,11 @@
           "</div>" +
           '<div class="p-card notes-card">' +
             '<div class="p-card-h"><h3>ملاحظات المدرب</h3></div>' +
-            (notes.length
-              ? notes.map((n) => '<div class="note"><span class="note-date">' + n.date + "</span><p>" + esc(n.text) + "</p></div>").join("")
-              : '<p class="p-hint">مفيش ملاحظات لسه.</p>') +
+            coachNotes("", true) +
           "</div>" +
         "</div>" +
-      "</div>";
+      "</div>" +
+      noteCard("ملاحظة عامة", "general", "أي حاجة تحب تقولها للمدرب");
   }
 
   // ---------- ٥) الفيديوهات ----------
@@ -354,6 +413,7 @@
             ? '<ul class="vid-list big">' + list.map((x) =>
                 '<li><a href="' + esc(x.v.url) + '" target="_blank" rel="noopener">' + esc(x.v.exercise) + "</a>" +
                 "<small>" + esc(x.v.date) + (x.v.note ? " · " + esc(x.v.note) : "") + "</small>" +
+                '<a class="ex-link" href="' + waShare(x.v) + '" target="_blank" rel="noopener">واتساب</a>' +
                 '<button type="button" class="icon-btn" data-act="del-video" data-i="' + x.i + '" aria-label="حذف">✕</button></li>'
               ).join("") + "</ul>"
             : '<p class="p-hint">مفيش فيديوهات لسه — ضيف أول واحد.</p>') +
@@ -377,6 +437,8 @@
     const act = btn.dataset.act;
 
     if (act === "tab") { showTab(btn.dataset.tab); return; }
+
+    if (act === "metric") { chartMetric = btn.dataset.m; renderProgress(); return; }
 
     if (act === "water") {
       const n = Number(btn.dataset.n);
@@ -437,6 +499,24 @@
   });
 
   document.addEventListener("submit", (e) => {
+    if (!me || !e.target.classList || !e.target.classList.contains("note-form")) return;
+    e.preventDefault();
+    const nf = e.target;
+    const text = (nf.querySelector('[name="text"]').value || "").trim();
+    let area = nf.dataset.area || "general";
+    if (area === "exercise") {
+      const sel = nf.querySelector('[name="ex"]');
+      if (sel) area = "تمرين: " + sel.value;
+    }
+    if (text.length < 2) { toast("اكتب الملاحظة الأول"); return; }
+    me.privateNotes = me.privateNotes || [];
+    me.privateNotes.push({ date: S.todayISO(), area: area, text: text });
+    S.save();
+    nf.reset();
+    toast("وصلت للمدرب ✅");
+  });
+
+  document.addEventListener("submit", (e) => {
     if (e.target.id !== "vid-form" || !me) return;
     e.preventDefault();
     const f = e.target;
@@ -447,6 +527,8 @@
     me.videos.push({ date: S.todayISO(), exercise: ex, url: url, note: (f.note.value || "").trim() });
     S.save();
     toast("تمت إضافة الفيديو ✅");
+    var shareUrl = "https://wa.me/" + ((window.SWAMP && window.SWAMP.whatsapp) || "") + "?text=" + encodeURIComponent("السلام عليكم 👋\nفيديو تمرين: " + ex + "\n" + url);
+    window.open(shareUrl, "_blank", "noopener");
     renderVideos();
     renderToday();
     f.reset();

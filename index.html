@@ -109,6 +109,11 @@
         <a href="#faq">أسئلة</a>
       </nav>
 
+      <div class="gender-switch" role="group" aria-label="شكل الموقع">
+        <button type="button" data-gender-btn="men" class="on">للرجال</button>
+        <button type="button" data-gender-btn="women">للسيدات</button>
+      </div>
+
       <div class="header-cta">
         <a class="btn btn-ghost btn-sm portal-link" href="portal.html">دخول العملاء</a>
         <a class="btn btn-ghost btn-sm" data-wa data-msg="السلام عليكم 👋 عايز أعرف تفاصيل التدريب في Swamp Training." href="#contact">
@@ -295,6 +300,20 @@
             <div class="seats-bar"><i style="width:70%"></i></div>
           </div>
           <div class="seats-num">3<small>من 10</small></div>
+        </div>
+
+        
+        <div class="price-table reveal">
+          <div class="pt-head"><h3>أسعار الاشتراكات</h3><span class="pill">بالجنيه المصري</span></div>
+          <table class="plan-table">
+            <thead><tr><th>الباقة</th><th>المدة</th><th>الإجمالي</th><th>يعادل شهرياً</th></tr></thead>
+            <tbody>
+              <tr><td>أول مسكة</td><td>6 أسابيع</td><td>1,450 ج.م</td><td>≈ 967 ج.م</td></tr>
+              <tr><td>الصعود</td><td>12 أسبوع</td><td>2,950 ج.م</td><td>≈ 983 ج.م</td></tr>
+              <tr><td>التمسّك</td><td>شهري</td><td>5,400 ج.م</td><td>5,400 ج.م</td></tr>
+            </tbody>
+          </table>
+          <p class="pt-note">الأسعار تقديرية وتتحدّد بعد الاستشارة — تقدر تعدّلها من <code>index.html</code>.</p>
         </div>
 
         <div class="plans-note reveal">
@@ -518,30 +537,30 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <span class="eyebrow">طريقة العمل</span>
-          <h2>أربع خطوات… من الحفرة للمسكة.</h2>
+          <h2>أربع خطوات… من أول رسالة لحد النتيجة.</h2>
           <p class="lead">مفيش تعقيد. بنمشي بالترتيب ده من أول محادثة لحد ما تشوف الفرق في المراية وفي الأرقام.</p>
         </div>
 
         <div class="steps">
           <div class="step reveal">
             <div class="step-num">01</div>
-            <h3>استشارة 20 دقيقة</h3>
-            <p>واتساب أو فيديو. نتكلم في هدفك وتاريخك وإيه اللي وقفك قبل كده.</p>
+            <h3>ابدأ بمكالمة</h3>
+            <p>٢٠ دقيقة على واتساب أو فيديو. بنسمع هدفك، تاريخك، وإيه اللي وقفك قبل كده.</p>
           </div>
           <div class="step reveal d1">
             <div class="step-num">02</div>
-            <h3>تقييم وقياسات</h3>
-            <p>وزن، دهون، صور، وقدرة حركية. بنعرف نقطة الصفر بجد قبل أي خطة.</p>
+            <h3>تقييم حقيقي</h3>
+            <p>وزن، دهون، صور، حركة، وإصابات. من غير ده أي خطة بتبقى تخمين.</p>
           </div>
           <div class="step reveal d2">
             <div class="step-num">03</div>
-            <h3>خطة الأسبوع</h3>
-            <p>تمرين + تغذية + نوم، مكتوبة وواضحة، مع فيديو لكل حركة.</p>
+            <h3>خطة واضحة</h3>
+            <p>تمرين + تغذية + نوم، مكتوبة أسبوع بأسبوع، وفيديو لكل حركة.</p>
           </div>
           <div class="step reveal d3">
             <div class="step-num">04</div>
             <h3>متابعة وتعديل</h3>
-            <p>تسجيل كل تمرين، مراجعة أسبوعية، وقياسات كل 4 أسابيع.</p>
+            <p>مراجعة كل أسبوع، وبنعدّل قبل ما تحس إنك واقف — مش بعد ما توقف.</p>
           </div>
         </div>
       </div>
@@ -551,41 +570,44 @@
     <section class="section section-alt" id="reviews">
       <div class="wrap">
         <div class="sec-head center reveal">
-          <span class="eyebrow">كلام المتدربين</span>
-          <h2>اللي بيتقال في المحادثات الخاصة.</h2>
+          <span class="eyebrow">تقييمات العملاء</span>
+          <h2>اللي عملاؤنا قالوه — بكلامهم.</h2>
+          <p class="lead">مفيش تعليقات مكتوبة مننا. كل تقييم هنا كتبه عميل بنفسه.</p>
         </div>
 
-        <div class="reviews">
-          <article class="quote-card reveal">
-            <span class="qm">”</span>
-            <div class="stars">★★★★★</div>
-            <p>أول مرة أكمّل 12 أسبوع من غير ما أحس إنه عبء. الخطة كانت 3 أيام، والرسايل كانت بتوصل في وقتها بالظبط.</p>
-            <div class="who">
-              <span class="avatar">ح</span>
-              <div><b>حسن ر.</b><span>متدرب من 8 شهور</span></div>
-            </div>
-          </article>
+        <div class="reviews" id="reviews-list"></div>
 
-          <article class="quote-card reveal d1">
-            <span class="qm">”</span>
-            <div class="stars">★★★★★</div>
-            <p>كنت فاكر إن التغذية معناها حرمان. طلع إنها بس ترتيب. بقيت آكل مع أصحابي وأنا مطمن.</p>
-            <div class="who">
-              <span class="avatar">ن</span>
-              <div><b>نورا خ.</b><span>متدربة من 6 شهور</span></div>
-            </div>
-          </article>
-
-          <article class="quote-card reveal d2">
-            <span class="qm">”</span>
-            <div class="stars">★★★★★</div>
-            <p>أحسن حاجة إنه بيعدّل الخطة لما يومي يتلخبط. مش بيقولك «التزم» — بيقولك «خد الخطوة الجاية».</p>
-            <div class="who">
-              <span class="avatar">ط</span>
-              <div><b>طارق ب.</b><span>متدرب من سنة</span></div>
-            </div>
-          </article>
+        <div class="review-empty" id="review-empty">
+          <p>لسه مفيش تقييمات — كن أول واحد يكتب رأيه.</p>
         </div>
+
+        <form class="review-form reveal" id="review-form" novalidate>
+          <div class="p-card-h"><h3>قيّم تجربتك</h3><span class="pill">للعملاء الحاليين</span></div>
+          <div class="review-grid">
+            <div class="field">
+              <label class="field-label" for="rv-name">اسمك</label>
+              <div class="input"><input id="rv-name" name="name" type="text" placeholder="اسمك" /></div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="rv-stars">التقييم</label>
+              <div class="select-wrap">
+                <select id="rv-stars" name="stars">
+                  <option value="5">★★★★★ ممتاز</option>
+                  <option value="4">★★★★ جيد جداً</option>
+                  <option value="3">★★★ جيد</option>
+                  <option value="2">★★ ضعيف</option>
+                  <option value="1">★ سيء</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="rv-text">رأيك</label>
+            <textarea id="rv-text" name="text" rows="3" placeholder="اكتب تجربتك — إيه اللي ساعدك؟"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">انشر تقييمك</button>
+          <p class="form-note">التقييم بيتحفظ على جهازك ويظهر هنا فوراً.</p>
+        </form>
       </div>
     </section>
 
@@ -594,15 +616,20 @@
       <div class="wrap">
         <div class="lead-band reveal">
           <div>
-            <span class="eyebrow eyebrow-light">مجاناً · بدون تسجيل</span>
-            <h2>خطة ٤ أسابيع تبدأ بيها النهارده.</h2>
-            <p>مش عايز تدفع قبل ما تجرب؟ خد الخطة كاملة — ٣ أيام في الأسبوع، جيم أو بيت، وتدرّج واضح.</p>
+            <span class="eyebrow eyebrow-light">خصم ٧١٪ لفترة محدودة</span>
+            <h2>خطة ٤ أسابيع — بسعر مخفّض.</h2>
+            <p>٣ أيام في الأسبوع، جيم أو بيت، وتدرّج واضح. نفس الخطة اللي بنبدأ بيها مع عملائنا.</p>
             <ul class="lead-list">
               <li>١٢ تمرين على ٤ أسابيع</li>
               <li>جدول أسبوعي بالتكرارات</li>
               <li>٥ قواعد تغذية بسيطة</li>
             </ul>
-            <div class="hero-actions" style="margin-top:20px">
+            <div class="price-offer">
+              <span class="po-old">1,200 ج.م</span>
+              <b class="po-now">350<small> ج.م</small></b>
+              <span class="po-badge">خصم ٧١٪</span>
+            </div>
+            <div class="hero-actions" style="margin-top:16px">
               <a class="btn btn-lime" href="plan.html">افتح الخطة</a>
             </div>
           </div>
@@ -669,18 +696,18 @@
         <div class="sec-head reveal">
           <span class="eyebrow">بتدرب فين؟</span>
           <h2>جيم، بيت، ولا أكاديمية؟</h2>
-          <p class="lead">نفس المبادئ، واختلاف في الأدوات والبيئة. الفيديو ده بيوضّح الفرق في ٣ دقايق.</p>
+          <p class="lead">نفس المبادئ في التلاتة — الاختلاف في الأدوات والبيئة. اختار اللي يناسب حياتك، والباقي علينا.</p>
         </div>
 
         <div class="compare">
           <article class="cmp-card reveal">
             <span class="cmp-tag">جيم</span>
-            <h3>أدوات كاملة</h3>
-            <p>أوزان حرة وأجهزة بتسمح بزيادة حمل مستمرة — الأسرع في بناء القوة.</p>
+            <h3>قوة وحرية</h3>
+            <p>أوزان حرة وأجهزة — أفضل مكان لبناء قوة حقيقية وزيادة أرقامك أسبوع بأسبوع.</p>
             <ul class="cmp-list">
-              <li>بار وأوزان حرة</li>
-              <li>أجهزة عزل للعضلات</li>
-              <li>أرقام تتقدم أسبوعياً</li>
+              <li>بار وأوزان حرة وأجهزة</li>
+              <li>تدرّج في الحمل والأرقام</li>
+              <li>برنامج مبني على معدات الجيم</li>
             </ul>
             <a class="btn btn-light btn-sm" href="index.html#plans">برامج الجيم</a>
           </article>
@@ -688,22 +715,22 @@
           <article class="cmp-card reveal d1">
             <span class="cmp-tag">بيت</span>
             <h3>بأقل أدوات</h3>
-            <p>دمبل ووزن الجسم — مناسب لو وقتك ضيق أو مش قريب من جيم.</p>
+            <p>دمبل ووزن الجسم — للوقت الضيق أو لو مش قريب من جيم. نفس المبادئ، تنفيذ أسهل.</p>
             <ul class="cmp-list">
-              <li>دمبل + مقاومة</li>
-              <li>تمارين وزن الجسم</li>
-              <li>مساحة ٢×٢ متر</li>
+              <li>دمبل + مقاومة + وزن الجسم</li>
+              <li>مساحة ٢×٢ متر بس</li>
+              <li>تمارين تناسب البيت</li>
             </ul>
             <a class="btn btn-light btn-sm" href="index.html#plans">برامج البيت</a>
           </article>
 
           <article class="cmp-card reveal d2">
             <span class="cmp-tag">أكاديمية</span>
-            <h3>بيئة محفزة</h3>
-            <p>تدريب جماعي منظم مع متابعة فردية — الالتزام بيبقى أسهل وسط ناس بتتدرب.</p>
+            <h3>بيئة ومجتمع</h3>
+            <p>حصص منظمة ومتابعة مباشرة — الالتزام بيبقى أسهل وسط ناس بتتدرب معاك.</p>
             <ul class="cmp-list">
               <li>حصص بمواعيد ثابتة</li>
-              <li>متابعة داخل الحصة</li>
+              <li>تصحيح فوري للحركة</li>
               <li>مجتمع بيشدّ بعضه</li>
             </ul>
             <a class="btn btn-light btn-sm" data-wa data-msg="السلام عليكم 👋 عايز أعرف تفاصيل الأكاديمية ومواعيد الحصص." href="#contact">مواعيد الأكاديمية</a>
@@ -732,18 +759,18 @@
         <div class="rehab">
           <article class="pillar reveal">
             <span class="step-no">01</span>
-            <h3>تقييم إصابة</h3>
-            <p>تاريخ الإصابة، الحركة، ومستوى الألم. بنعرف إيه اللي ممنوع وإيه اللي آمن.</p>
+            <h3>تقييم دقيق</h3>
+            <p>نسمع تاريخ الإصابة، نشوف الحركة ومستوى الألم. بنعرف إيه اللي ممنوع وإيه اللي آمن.</p>
           </article>
           <article class="pillar reveal d1">
             <span class="step-no">02</span>
-            <h3>برنامج تأهيل تدريجي</h3>
+            <h3>تأهيل تدريجي</h3>
             <p>تمارين بديلة + تقوية تدريجية للمنطقة المصابة، بزيادة محسوبة كل أسبوع.</p>
           </article>
           <article class="pillar reveal d2">
             <span class="step-no">03</span>
-            <h3>عودة للتمرين</h3>
-            <p>رجوع آمن للبرنامج الأصلي، مع متابعة للتأكد إن الإصابة مش هترجع.</p>
+            <h3>عودة آمنة</h3>
+            <p>رجوع للبرنامج الكامل مع متابعة للتأكد إن الإصابة مش هترجع تاني.</p>
           </article>
         </div>
 
@@ -760,21 +787,21 @@
         <div class="sec-head reveal">
           <span class="eyebrow">الاستشفاء</span>
           <h2>مساج رياضي: ترجع أقوى أسرع.</h2>
-          <p class="lead">جلسة استشفاء مجانية مع كل باقة، وجلسات إضافية بسعر خاص للأعضاء.</p>
+          <p class="lead">جلسة استشفاء ٣٠ دقيقة بسعر أصله ٤٠٠ ج.م — مجاناً مع كل باقة. جلسات إضافية بسعر خاص للأعضاء.</p>
         </div>
 
         <div class="massage-grid">
           <article class="mass-card free reveal">
-            <span class="m-badge">مجاناً مع الباقة</span>
+            <span class="m-badge">خصم ١٠٠٪</span>
             <h3>جلسة استشفاء</h3>
             <p class="m-sub">٣٠ دقيقة · ضمن أي باقة</p>
-            <div class="m-price">0<small> ج.م</small></div>
+            <div class="m-price"><span class="m-old">400</span> 0<small> ج.م</small></div>
             <ul class="feat">
               <li>تخفيف شد العضلات</li>
               <li>تحسين الحركة</li>
               <li>بعد أسبوع تمرين شاق</li>
             </ul>
-            <a class="btn btn-primary btn-sm" data-wa data-msg="السلام عليكم 👋 عايز أحجز جلسة الاستشفاء المجانية." href="#contact">احجز الجلسة</a>
+            <a class="btn btn-primary btn-sm" data-wa data-msg="السلام عليكم 👋 عايز أحجز جلسة الاستشفاء (ضمن الباقة)." href="#contact">احجز الجلسة</a>
           </article>
 
           <article class="mass-card reveal d1">

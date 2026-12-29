@@ -323,6 +323,76 @@
     window.addEventListener("mousemove", onMove, { passive: true });
   })();
 
+  // ---------- ثيم السيدات/الرجال ----------
+  (function () {
+    var root = document.documentElement;
+    var saved = "men";
+    try { saved = localStorage.getItem("swamp.gender") || "men"; } catch (e) {}
+    function apply(g) {
+      if (g === "women") root.setAttribute("data-gender", "women");
+      else root.removeAttribute("data-gender");
+      $$("[data-gender-btn]").forEach(function (b) { b.classList.toggle("on", b.dataset.genderBtn === g); });
+      try { localStorage.setItem("swamp.gender", g); } catch (e) {}
+    }
+    apply(saved);
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-gender-btn]");
+      if (b) apply(b.dataset.genderBtn);
+    });
+  })();
+
+  // ---------- تقييمات العملاء ----------
+  (function () {
+    var KEY = "swamp.reviews";
+    var list = $("#reviews-list");
+    var empty = $("#review-empty");
+    var form = $("#review-form");
+    if (!list) return;
+    function load() {
+      try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+    }
+    function save(arr) {
+      try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+    function esc(x) {
+      return String(x).replace(/[&<>"']/g, function (m) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]);
+      });
+    }
+    function render() {
+      var arr = load();
+      list.innerHTML = arr.map(function (r) {
+        var st = Math.max(1, Math.min(5, r.stars || 5));
+        var stars = "★★★★★".slice(0, st) + "☆☆☆☆☆".slice(0, 5 - st);
+        return '<article class="quote-card"><span class="qm">”</span><div class="stars">' + stars +
+          "</div><p>" + esc(r.text) + '</p><div class="who"><span class="avatar">' + esc(r.name.charAt(0)) +
+          "</span><div><b>" + esc(r.name) + "</b><span>عميل · " + esc(r.date) + "</span></div></div></article>";
+      }).join("");
+      if (empty) empty.hidden = arr.length > 0;
+      list.style.display = arr.length ? "" : "none";
+    }
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nameEl = form.querySelector('[name="name"]');
+        var textEl = form.querySelector('[name="text"]');
+        var starsEl = form.querySelector('[name="stars"]');
+        var name = (nameEl.value || "").trim();
+        var text = (textEl.value || "").trim();
+        var stars = Number(starsEl.value) || 5;
+        if (name.length < 2) { toast("اكتب اسمك"); return; }
+        if (text.length < 5) { toast("اكتب رأيك في سطرين"); return; }
+        var arr = load();
+        arr.unshift({ name: name, text: text, stars: stars, date: new Date().toISOString().slice(0, 10) });
+        save(arr);
+        render();
+        form.reset();
+        toast("شكراً — تقييمك اتنشر ✅");
+      });
+    }
+    render();
+  })();
+
   // ---------- سنة الفوتر ----------
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();

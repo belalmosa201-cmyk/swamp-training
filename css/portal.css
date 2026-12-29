@@ -688,3 +688,18 @@ textarea.f-input { font-weight: 500; line-height: 1.7; resize: vertical; }
   .ed-meal { grid-template-columns: 1fr 1fr; }
   .ed-meal .grow { grid-column: 1 / -1; }
 }
+
+/* ---------- منحنى التقدم + الملاحظات ---------- */
+.chart-tabs { display: flex; gap: 6px; background: var(--surface-2); border-radius: 999px; padding: 4px; }
+.chart-tabs button {
+  border: 0; background: transparent; padding: 6px 14px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+}
+.chart-tabs button.on { background: #fff; color: var(--teal-700); box-shadow: var(--shadow-sm); }
+
+.note-card { margin-top: 16px; }
+.note-form { display: grid; gap: 8px; margin-bottom: 4px; }
+.note-form textarea { min-height: 60px; }
+.note-form select { padding: 8px 12px; font-size: 13px; }
+.note-group { margin-bottom: 14px; }
+.note-group h4 { font-family: var(--font-body); font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }

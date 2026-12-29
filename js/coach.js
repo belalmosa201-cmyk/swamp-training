@@ -12,6 +12,7 @@
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
   const one = (n) => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, "");
   const GOALS = { cut: "تنشيف", maintain: "ثبات", bulk: "تضخيم" };
+  const CAT_LABEL = { train: "تدريب", nutrition: "تغذية", goal: "هدف", general: "عام" };
 
   const AUTH = "swamp.coach.auth";
   let cur = null;
@@ -207,12 +208,22 @@
         '<div class="p-card">' +
           '<div class="p-card-h"><h3>ملاحظات للعميل</h3></div>' +
           '<div class="note-add">' +
+            '<select class="f-input" id="note-cat"><option value="train">تدريب</option><option value="nutrition">تغذية</option><option value="goal">هدف</option><option value="general">عام</option></select>' +
             '<textarea class="f-input" id="note-text" rows="3" placeholder="مثلاً: زوّد 2.5 كجم على السكوات، وركّز على البروتين."></textarea>' +
             '<button type="button" class="btn btn-primary btn-sm" data-act="add-note">إضافة</button>' +
           "</div>" +
           '<div id="notes-list">' + (notes.length
-            ? notes.map((n) => '<div class="note"><span class="note-date">' + n.date + "</span><p>" + esc(n.text) + "</p></div>").join("")
+            ? notes.map((n) => '<div class="note"><span class="note-date">' + n.date + " · " + CAT_LABEL[(n.cat || "general")] + "</span><p>" + esc(n.text) + "</p></div>").join("")
             : '<p class="p-hint">مفيش ملاحظات لسه.</p>') + "</div>" +
+        "</div>" +
+
+        '<div class="p-card">' +
+          '<div class="p-card-h"><h3>ملاحظات العميل</h3><span class="pill">خاصة بك</span></div>' +
+          ((c.privateNotes && c.privateNotes.length)
+            ? c.privateNotes.slice().reverse().map((n) =>
+                '<div class="note"><span class="note-date">' + n.date + " · " + esc(n.area) + "</span><p>" + esc(n.text) + "</p></div>"
+              ).join("")
+            : '<p class="p-hint">مفيش ملاحظات من العميل.</p>') +
         "</div>" +
 
         '<div class="p-card">' +
@@ -341,10 +352,11 @@
       const text = ta.value.trim();
       if (text.length < 3) { toast("اكتب ملاحظة أطول شوية"); return; }
       const c = S.byId(cur);
-      c.notes.push({ date: S.todayISO(), text });
+      const catEl = $("#note-cat");
+c.notes.push({ date: S.todayISO(), text, cat: catEl ? catEl.value : "general" });
       S.save();
       const list = $("#notes-list");
-      list.insertAdjacentHTML("afterbegin", '<div class="note"><span class="note-date">' + S.todayISO() + "</span><p>" + esc(text) + "</p></div>");
+      list.insertAdjacentHTML("afterbegin", '<div class="note"><span class="note-date">' + S.todayISO() + " · " + CAT_LABEL[catEl ? catEl.value : "general"] + "</span><p>" + esc(text) + "</p></div>");
       ta.value = "";
       toast("تمت إضافة الملاحظة");
       return;
