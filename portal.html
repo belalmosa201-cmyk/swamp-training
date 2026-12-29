@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>منطقة العميل — Swamp Training</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=Anton&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <link rel="stylesheet" href="css/portal.css?v=7" />
+</head>
+<body class="p-body" data-page="client">
+
+  <div class="splash" id="splash">
+    <video src="assets/logo-anim.mp4" muted playsinline autoplay preload="auto"></video>
+    <button class="splash-skip" type="button">تخطي</button>
+  </div>
+  <script src="js/splash.js?v=7"></script>
+
+
+  <header class="p-top">
+    <div class="p-top-in">
+      <a class="brand" href="index.html" aria-label="Swamp Training">
+        <img src="assets/logo-mark.png" alt="" class="brand-mark-img" width="240" height="170" />
+        <span class="brand-text"><strong>SWAMP</strong><span>TRAINING</span></span>
+      </a>
+
+      <div class="p-top-r">
+        <span class="p-user" id="p-user" hidden>
+          <span class="avatar" id="p-avatar">أ</span>
+          <span class="p-user-txt"><b id="p-name">—</b><small id="p-goal">—</small></span>
+        </span>
+        <button class="btn btn-ghost btn-sm" id="p-logout" hidden type="button">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== شاشة الدخول ===== -->
+  <main class="p-login" id="p-login">
+    <div class="p-login-art" aria-hidden="true">
+      <img src="assets/hero.svg" alt="" />
+      <div class="p-login-quote">
+        <b>“</b>
+        <span>القوة مش لحظة إلهام.<br />القوة مسكة بتسيبهاش.</span>
+      </div>
+    </div>
+
+    <div class="p-login-box">
+      <span class="eyebrow">منطقة العميل</span>
+      <h1>ارجع لخطتك.</h1>
+      <p class="p-login-sub">شوف تمرين النهارده، سجّل وزنك، وتابع تقدمك أسبوع بأسبوع.</p>
+
+      <form id="login-form" class="p-form" novalidate>
+        <label class="f-label" for="in-code">كود العميل</label>
+        <input class="f-input" id="in-code" placeholder="SW-1024" autocomplete="username" />
+
+        <label class="f-label" for="in-pin">الـ PIN</label>
+        <input class="f-input" id="in-pin" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password" />
+
+        <p class="p-err" id="login-err" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit">دخول</button>
+      </form>
+
+      <div class="p-demo">
+        <span>تجربة سريعة</span>
+        <code>SW-1024</code> <span class="sep">/</span> <code>1234</code>
+      </div>
+      <a class="p-back" href="index.html">← رجوع للموقع</a>
+      <a class="p-back" href="coach.html">مدرب؟ دخول لوحة المدرب</a>
+    </div>
+  </main>
+
+  <!-- ===== التطبيق ===== -->
+  <main class="p-main" id="p-app" hidden>
+    <nav class="p-tabs" id="p-tabs" aria-label="أقسام المنطقة">
+      <button type="button" class="on" data-act="tab" data-tab="today">النهارده</button>
+      <button type="button" data-act="tab" data-tab="week">الخطة</button>
+      <button type="button" data-act="tab" data-tab="nutrition">التغذية</button>
+      <button type="button" data-act="tab" data-tab="progress">التقدم</button>
+      <button type="button" data-act="tab" data-tab="videos">فيديوهاتي</button>
+    </nav>
+
+    <section class="p-panel" id="tab-today" data-panel="today"></section>
+    <section class="p-panel" id="tab-week" data-panel="week" hidden></section>
+    <section class="p-panel" id="tab-nutrition" data-panel="nutrition" hidden></section>
+    <section class="p-panel" id="tab-progress" data-panel="progress" hidden></section>
+    <section class="p-panel" id="tab-videos" data-panel="videos" hidden></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/store.js?v=7"></script>
+  <script src="js/portal.js?v=7"></script>
+</body>
+</html>
