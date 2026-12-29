@@ -2316,6 +2316,10 @@ html[data-gender="women"] .btn-primary { box-shadow: 0 10px 24px -12px rgba(178,
 .m-old { text-decoration: line-through; color: var(--muted); font-size: 18px; margin-inline-end: 6px; }
 
 @media (max-width: 900px) {
-  .gender-switch { display: none; }
   .review-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .gender-switch { margin-inline-start: auto; margin-inline-end: 8px; }
+  .gender-switch button { padding: 5px 10px; font-size: 11.5px; }
+  .burger { margin-inline-start: 0; }
 }
