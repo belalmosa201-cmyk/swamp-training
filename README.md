@@ -1,3 +1,6 @@
+﻿> 🔗 **الموقع المباشر:** https://belalmosa201-cmyk.github.io/swamp-training/
+> 📦 **الريبو:** https://github.com/belalmosa201-cmyk/swamp-training
+
 # 🖐️ Swamp Training — موقع المدرب الشخصي
 
 موقع كامل (تعريفي + حجز + دفع + منطقة عميل + لوحة مدرب) بالعربي واتجاه RTL،
